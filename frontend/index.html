@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primetrade Intelligence Hub</title>
+    <!-- Linking external style sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h2>Primetrade Trading Intelligence Platform</h2>
+            <!-- Global feedback message system -->
+            <div id="globalMsg" class="msg hidden"></div>
+        </header>
+
+        <!-- MODULE 1: AUTHENTICATION GATEWAY -->
+        <main id="authSection" class="section">
+            <h3>🔐 Portal Access</h3>
+            <div class="form-group">
+                <input type="text" id="userName" placeholder="Username (Case-sensitive)" required>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <div class="actions-row">
+                <button id="regBtn">Register Account</button>
+                <button id="loginBtn" class="btn-primary">Log In</button>
+            </div>
+        </main>
+
+        <!-- MODULE 2: SECURE TELEMETRY DASHBOARD -->
+        <main id="dashboardSection" class="section hidden">
+            <div class="dashboard-header">
+                <div>
+                    <h3>📊 Secure Inventory Manager</h3>
+                    <div class="meta-info">
+                        Active Principal: <span id="currentPrincipal" class="user-badge">None</span> 
+                        | Role: <span id="currentRole" class="user-badge">None</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn-danger">Log Out</button>
+            </div>
+            
+            <!-- Management Input Form -->
+            <section id="adminFormContainer" class="sub-form">
+                <h4 id="formTitle">Add New Asset Profile</h4>
+                <input type="hidden" id="prodId">
+                
+                <input type="text" id="prodName" placeholder="Product Name (Minimum 2 characters)">
+                <textarea id="prodDesc" placeholder="Product Description / Technical Specifications" rows="2"></textarea>
+                
+                <div class="form-row">
+                    <input type="number" id="prodPrice" placeholder="Unit Price ($)" step="0.01">
+                    <input type="number" id="prodStock" placeholder="Initial Stock Quantity" step="1">
+                </div>
+                
+                <div class="actions-row">
+                    <button id="saveBtn" class="btn-success">Save Product Profile</button>
+                    <button id="cancelBtn" class="btn-secondary hidden">Cancel Edit</button>
+                </div>
+            </section>
+
+            <!-- Table Data Catalog -->
+            <section class="catalog-container">
+                <div class="catalog-actions">
+                    <h4>Live Market Catalog</h4>
+                    <button id="refreshBtn" class="btn-refresh">🔄 Refresh Telemetry</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="productTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Asset Name</th>
+                                <th>Specifications</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Operations Management</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Generated dynamically by app.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Linking external scripting logic -->
+    <script src="app.js"></script>
+</body>
+</html>
